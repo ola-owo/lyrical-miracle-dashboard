@@ -1,12 +1,11 @@
 {
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
-  extends: ["config:recommended", "gitlab>renovate-bot/renovate-runner"],
-  minimumReleaseAge: "7 days",
+  extends: ["config:recommended"],
+  minimumReleaseAge: "7 days",  // security updates excluded from embargo
   prCreation: "not-pending",
   internalChecksFilter: "strict",
   internalChecksAsSuccess: true,
 
-  // update uv.lock while allowing lower bounds in pyproject
   lockFileMaintenance: {
     enabled: true,
     automerge: true,
