@@ -1,21 +1,34 @@
 {
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
   extends: ["config:recommended"],
-  minimumReleaseAge: "7 days",  // security updates excluded from embargo
-  prCreation: "not-pending",
+
+  // 7-day embargo; allow datasources without registry timestamps (python-version, pytorch index, ghcr.io)
+  minimumReleaseAge: "7 days",
+  minimumReleaseAgeBehaviour: "timestamp-optional",
   internalChecksFilter: "strict",
-  internalChecksAsSuccess: true,
+
+  // Required on GitLab so security updates are detected and bypass minimumReleaseAge
+  osvVulnerabilityAlerts: true,
+  vulnerabilityAlerts: {
+    enabled: true,
+  },
 
   lockFileMaintenance: {
     enabled: true,
     automerge: true,
+    minimumReleaseAge: null,
   },
   rangeStrategy: "pin",
 
   packageRules: [
-    // automerge non-breaking updates when tests pass
+    // Update types without per-release timestamps cannot be age-checked
     {
-      matchUpdateTypes: ["minor", "patch", "digest"],
+      matchUpdateTypes: ["pin", "replacement", "bump", "lockfileUpdate", "rollback"],
+      minimumReleaseAge: null,
+    },
+    // Automerge non-breaking, >=1.0.0 non-major updates when CI passes
+    {
+      matchUpdateTypes: ["minor", "patch", "digest", "pin"],
       matchIsBreaking: false,
       matchCurrentVersion: "!/^0/",
       automerge: true,
