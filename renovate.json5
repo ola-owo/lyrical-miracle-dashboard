@@ -20,7 +20,7 @@
       matchCurrentVersion: "!/^0/",
       automerge: true,
     },
-    // don't automerge python updates (except patches)
+    // Don't automerge Python major/minor updates, only patches
     {
       matchPackageNames: ["python"],
       matchUpdateTypes: ["major", "minor"],

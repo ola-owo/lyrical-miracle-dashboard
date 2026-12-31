@@ -1,15 +1,17 @@
 test:
   image:
-    name: ghcr.io/astral-sh/uv:python3.14-trixie-slim 
+    name: ghcr.io/astral-sh/uv:debian-slim
     entrypoint: [""]
   variables:
     UV_CACHE_DIR: .uv-cache
+    UV_PYTHON_INSTALL_DIR: .uv-python
   cache:
     key:
       files:
         - uv.lock
     paths:
       - .uv-cache
+      - .uv-python
   script:
     - uv sync --locked --no-dev --group=test
     - uv run --no-sync pytest
